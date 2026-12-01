@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trading Journal</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#0a101c">
+<style>
+:root{--bg:#0a101c;--h:#172640;--ln:#1e2d47;--tx:#e3eaf4;--mu:#7b8aa3;--tl:#4fc3c9;--gd:#c9ae74;--w:#5bcb9c;--l:#e07a7f;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:14px/1.5 system-ui,"Segoe UI",Arial,sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(900px 500px at 88% -10%,#16385a66,transparent),radial-gradient(700px 420px at -8% 8%,#2a1f4a44,transparent),linear-gradient(#ffffff05 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,#ffffff05 1px,transparent 1px) 0 0/32px 100%,var(--bg)}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:10px 20px;background:#0a101cd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.br{display:flex;gap:10px;align-items:center}.br i{width:9px;height:9px;border-radius:50%;background:var(--tl);box-shadow:0 0 12px var(--tl)}
+.br b{display:block;letter-spacing:.18em;font-size:15px}.br small{color:var(--gd);letter-spacing:.3em;font-size:9px}
+nav{display:flex;gap:4px}nav button{background:none;border:0;color:var(--mu);padding:8px 16px;font:600 12px inherit;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent}
+nav button.on{color:var(--tl);border-color:var(--tl);text-shadow:0 0 14px var(--tl)}
+button{font:inherit;cursor:pointer;color:var(--tx);background:#172640;border:1px solid var(--ln);border-radius:8px;padding:6px 12px}button:hover{border-color:var(--tl)}
+main{max-width:1200px;margin:auto;padding:18px;display:grid;gap:16px}
+.p{background:linear-gradient(160deg,#13213a99,#0d1626cc);border:1px solid var(--ln);border-radius:14px;padding:16px;box-shadow:0 10px 30px #0006,inset 0 1px #ffffff08}
+h2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gd);margin-bottom:12px}
+label,.f2>div>span{display:grid;gap:5px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+input,select,textarea{font:14px inherit;color:var(--tx);background:#0a1322;border:1px solid var(--ln);border-radius:8px;padding:8px 10px;width:100%;text-transform:none;letter-spacing:0;color-scheme:dark}
+input:focus,select:focus,textarea:focus,.drop:focus{outline:0;border-color:var(--tl);box-shadow:0 0 0 3px #4fc3c926}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.f2{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:12px;margin-bottom:12px}.f2 textarea{height:150px;resize:none}
+.drop{height:150px;margin-top:5px;border:1px dashed #2b7f86;border-radius:10px;display:grid;place-items:center;text-align:center;padding:8px;color:var(--mu);font-size:12px;letter-spacing:0;text-transform:none;cursor:pointer;background:#0a1322 center/cover no-repeat}
+.bt{display:flex;gap:10px;margin-top:12px}.pr{background:linear-gradient(135deg,#2b7f86,#1b4f6b);border-color:var(--tl);font-weight:700;letter-spacing:.08em}
+.sc{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--tl);background:var(--h);padding:9px;border-bottom:2px solid #2b7f86;white-space:nowrap}
+td{padding:9px;border-bottom:1px solid var(--ln);text-align:center;font-variant-numeric:tabular-nums}.tl{text-align:left;min-width:180px;max-width:300px;color:#b9c5d8;font-size:13px}
+tbody tr:nth-child(even){background:#ffffff04}tr.tot td{background:var(--h);color:var(--gd);font-weight:700;border-top:1px solid var(--tl)}.em{color:var(--mu);padding:30px}
+.pos{color:var(--w)}.neg{color:var(--l)}.bu{color:var(--tl);font-weight:700}.se{color:var(--gd);font-weight:700}
+.r{padding:2px 10px;border-radius:99px;font-weight:700;font-size:11px}.WIN{background:#12332b;color:var(--w)}.LOSS{background:#361a20;color:var(--l)}.BE{background:#1f2a3d;color:#93a4bf}
+.th{width:96px;height:60px;object-fit:cover;border-radius:6px;border:1px solid var(--ln);cursor:zoom-in}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.c{background:#111c2e;border-radius:10px;padding:12px 14px;border-top:2px solid #2b7f86}.c small{display:block;color:var(--mu);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.c b{font:600 26px var(--mono);text-shadow:0 0 18px currentColor}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ch svg{width:100%;height:auto;max-height:260px}
+.ctl{display:flex;gap:14px;align-items:end;flex-wrap:wrap}.ctl label{width:140px}.big{font:600 15px var(--mono);fill:var(--tx)}
+#lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:9;cursor:zoom-out}#lb.on{display:grid}#lb img{max-width:94vw;max-height:92vh;border-radius:8px}
+@media(max-width:760px){.f2,.g2{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="br"><i></i><div><b>LUMIC TRADERS</b><small>TRADING JOURNAL</small></div></div>
+<nav><button data-v="journal" class="on">Journal</button><button data-v="analysis">Analysis</button><button data-v="stats">Statistics</button></nav>
+<div><button id="ex">Export</button> <button id="im">Import</button><input type="file" id="imf" accept=".json" hidden></div></header>
+<main>
+<section id="journal" style="display:grid;gap:16px">
+<form id="fm" class="p"><h2>Log a trade</h2><div class="f">
+<label>Date<input type="date" name="date" required></label>
+<label>Instrument<input name="inst" list="il" required placeholder="XAUUSD"><datalist id="il"><option>XAUUSD<option>BTCUSD<option>ETHUSD<option>EURUSD<option>GBPUSD<option>USDJPY<option>EURJPY<option>GBPJPY<option>NAS100<option>US30</datalist></label>
+<label>Buy / Sell<select name="side"><option>BUY<option>SELL</select></label>
+<label>Result<select name="res"><option>WIN<option>LOSS<option>BE</select></label>
+<label>P/L (points)<input type="number" step="any" name="pl" required placeholder="+85"></label></div>
+<div class="f2"><div><span>Screenshot before</span><div class="drop" tabindex="0" data-k="b" data-t="Click, drop or paste (Ctrl+V) image"></div></div>
+<label>Why the trade was placed<textarea name="why" placeholder="Setup and reasoning..."></textarea></label>
+<div><span>Screenshot after</span><div class="drop" tabindex="0" data-k="a" data-t="Click, drop or paste (Ctrl+V) image"></div></div></div>
+<label>Remarks<textarea name="rem" rows="2"></textarea></label>
+<div class="bt"><button class="pr" id="sv">SAVE TRADE</button><button type="button" id="cl">Clear</button></div><input type="file" id="fi" accept="image/*" hidden></form>
+<div class="p sc"><h2>Trade log</h2><table><thead><tr><th>Date<th>Instrument<th>Side<th>Before<th>Why<th>After<th>Result<th>Remarks<th>P/L<th></thead><tbody id="rows"></tbody></table></div></section>
+<section id="analysis" hidden style="gap:16px"></section>
+<section id="stats" hidden style="gap:16px"><div class="p ctl"><label>Year<input type="number" id="sy"></label><label>Month<select id="sm"></select></label></div><div id="so" style="display:grid;gap:16px"></div></section>
+</main><div id="lb"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],sum=a=>a.reduce((x,y)=>x+y,0);
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),pad=n=>String(n).padStart(2,'0'),D=(y,m,d)=>`${y}-${pad(m)}-${pad(d)}`;
+const today=()=>{const d=new Date();return D(d.getFullYear(),d.getMonth()+1,d.getDate())};
+const f=v=>v==null?'–':(v>0?'+':'')+(+v.toFixed(1)),c=v=>v>0?'pos':v<0?'neg':'',P=v=>v==null?'–':(v*100).toFixed(1)+'%',pf=v=>v==null?'–':typeof v=='number'?v.toFixed(2):v;
+const fd=s=>s?new Date(s+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short'}):'';
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+/* storage: IndexedDB, works fully offline, images stored on the device */
+const db=new Promise((ok,no)=>{const r=indexedDB.open('tj',1);r.onupgradeneeded=()=>r.result.createObjectStore('t',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=no});
+const tx=(m,fn)=>db.then(d=>new Promise((ok,no)=>{const q=fn(d.transaction('t',m).objectStore('t'));q.onsuccess=()=>ok(q.result);q.onerror=no}));
+const put=t=>tx('readwrite',s=>s.put(t)),del=id=>tx('readwrite',s=>s.delete(id));
+let T=[],ed=null,IM={},cur;
+async function load(){T=(await tx('readonly',s=>s.getAll())).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id-b.id);render()}
+/* stats */
+const st=(a,b)=>{const r=T.filter(t=>t.date>=a&&t.date<=b),p=r.map(t=>t.pl),w=r.filter(t=>t.res=='WIN').length,l=r.filter(t=>t.res=='LOSS').length,gp=sum(p.filter(x=>x>0)),gl=-sum(p.filter(x=>x<0));
+return{n:r.length,w,l,be:r.length-w-l,wr:r.length?w/r.length:null,net:sum(p),best:r.length?Math.max(...p):null,worst:r.length?Math.min(...p):null,pf:!r.length?null:gl?gp/gl:gp?'∞':null}};
+/* images */
+const shrink=file=>new Promise(ok=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{const k=Math.min(1,1400/i.width),cv=document.createElement('canvas');cv.width=i.width*k;cv.height=i.height*k;cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok(cv.toDataURL('image/jpeg',.82))};i.src=u});
+const draw=()=>$$('.drop').forEach(z=>{const s=IM[z.dataset.k];z.style.backgroundImage=s?`url(${s})`:'';z.textContent=s?'':z.dataset.t});
+const setImg=async(k,file)=>{if(file&&file.type.startsWith('image/')){IM[k]=await shrink(file);draw()}};
+$$('.drop').forEach(z=>{z.onclick=()=>{cur=z.dataset.k;$('#fi').click()};z.ondragover=e=>e.preventDefault();z.ondrop=e=>{e.preventDefault();setImg(z.dataset.k,e.dataTransfer.files[0])}});
+$('#fi').onchange=e=>{setImg(cur,e.target.files[0]);e.target.value=''};
+document.onpaste=e=>{const k=document.activeElement?.dataset?.k;if(k)setImg(k,e.clipboardData.files[0])};
+/* form */
+const fm=$('#fm');
+function clr(){fm.reset();ed=null;IM={};fm.date.value=today();$('#sv').textContent='SAVE TRADE';draw()}
+fm.pl.oninput=()=>{if(fm.pl.value!=='')fm.res.value=+fm.pl.value>0?'WIN':+fm.pl.value<0?'LOSS':'BE'};
+fm.onsubmit=async e=>{e.preventDefault();await put({id:ed||Date.now(),date:fm.date.value,inst:fm.inst.value.toUpperCase().trim(),side:fm.side.value,res:fm.res.value,pl:+fm.pl.value,why:fm.why.value,rem:fm.rem.value,b:IM.b||'',a:IM.a||''});clr();load()};
+$('#cl').onclick=clr;
+$('#rows').onclick=async e=>{const x=e.target;if(x.classList.contains('th')){$('#lb').innerHTML=`<img src="${x.src}">`;$('#lb').classList.add('on')}
+const ei=x.dataset.e,di=x.dataset.d;if(ei){const t=T.find(t=>t.id==ei);ed=t.id;IM={b:t.b,a:t.a};Object.assign(fm,{});['date','side','res','why','rem'].forEach(n=>fm[n].value=t[n]);fm.inst.value=t.inst;fm.pl.value=t.pl;$('#sv').textContent='UPDATE TRADE';draw();scrollTo({top:0,behavior:'smooth'})}
+if(di&&confirm('Delete this trade?')){await del(+di);load()}};
+$('#lb').onclick=()=>$('#lb').classList.remove('on');
+/* journal view */
+const im=s=>s?`<img class="th" src="${s}">`:'–';
+function rJ(){$('#rows').innerHTML=T.length?[...T].reverse().map(t=>`<tr><td>${fd(t.date)} ${t.date.slice(0,4)}</td><td><b>${E(t.inst)}</b></td><td class="${t.side=='BUY'?'bu':'se'}">${t.side}</td><td>${im(t.b)}</td><td class="tl">${E(t.why)}</td><td>${im(t.a)}</td><td><span class="r ${t.res}">${t.res}</span></td><td class="tl">${E(t.rem)}</td><td class="${c(t.pl)}"><b>${f(t.pl)}</b></td><td><button data-e="${t.id}">Edit</button> <button data-d="${t.id}">✕</button></td></tr>`).join(''):'<tr><td colspan="10" class="em">No trades yet. Log your first one above.</td></tr>'}
+/* charts (plain SVG, no libraries) */
+const donut=(v,col,mid)=>{const t=sum(v)||1;let o=0;return`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#1e2d47" stroke-width="10"/>`+v.map((x,i)=>{const L=x/t*238.76,s=`<circle cx="50" cy="50" r="38" fill="none" stroke="${col[i]}" stroke-width="10" stroke-dasharray="${L} ${238.76-L}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`;o+=L;return s}).join('')+`<text x="50" y="55" text-anchor="middle" class="big">${mid}</text></svg>`};
+const line=v=>{if(v.length<2)return'<p class="em">Log at least two trades to see your equity curve.</p>';const mn=Math.min(0,...v),mx=Math.max(0,...v),y=a=>170-(a-mn)/((mx-mn)||1)*150,x=i=>10+i/(v.length-1)*580,pts=v.map((a,i)=>`${x(i)},${y(a)}`).join(' ');
+return`<svg viewBox="0 0 600 180"><line x1="10" x2="590" y1="${y(0)}" y2="${y(0)}" stroke="#1e2d47" stroke-dasharray="4"/><polygon points="${x(0)},${y(0)} ${pts} ${x(v.length-1)},${y(0)}" fill="#4fc3c922"/><polyline points="${pts}" fill="none" stroke="#4fc3c9" stroke-width="2.5"/></svg>`};
+const bars=v=>{const mx=Math.max(1,...v.map(Math.abs));return`<svg viewBox="0 0 600 200"><line x1="10" x2="590" y1="95" y2="95" stroke="#1e2d47"/>`+v.map((a,i)=>{const h=Math.abs(a)/mx*80;return`<rect x="${20+i*48}" y="${a>=0?95-h:95}" width="34" height="${Math.max(h,a?2:0)}" rx="3" fill="${a>=0?'#5bcb9c':'#e07a7f'}"/><text x="${37+i*48}" y="190" text-anchor="middle" fill="#7b8aa3" font-size="11">${MN[i].slice(0,3)}</text>`}).join('')+`</svg>`};
+const tb=(h,b)=>`<div class="sc"><table><thead><tr>${h.map(x=>`<th>${x}`).join('')}</thead><tbody>${b}</tbody></table></div>`;
+const cards=a=>`<div class="k">${a.map(x=>`<div class="c"><small>${x[0]}</small><b class="${x[2]||''}">${x[1]}</b></div>`).join('')}</div>`;
+/* analysis */
+function rA(){const s=st('0','9'),W=T.filter(t=>t.pl>0),L=T.filter(t=>t.pl<0),av=a=>a.length?sum(a.map(t=>t.pl))/a.length:0,aw=av(W),al=av(L);let ws=0,ls=0,a=0,b=0;T.forEach(t=>{a=t.res=='WIN'?a+1:0;b=t.res=='LOSS'?b+1:0;ws=Math.max(ws,a);ls=Math.max(ls,b)});
+let q=0;const eq=T.map(t=>q+=t.pl),g=(k,fn)=>{const m={};T.forEach(t=>(m[fn(t)]??=[]).push(t));return m};
+const row=(n,r)=>`<tr><td><b>${n}</b></td><td>${r.length}</td><td>${r.filter(t=>t.res=='WIN').length}</td><td>${P(r.length?r.filter(t=>t.res=='WIN').length/r.length:null)}</td><td class="${c(sum(r.map(t=>t.pl)))}">${f(sum(r.map(t=>t.pl)))}</td></tr>`;
+const gi=g(0,t=>t.inst),inst=Object.keys(gi).sort((x,y)=>sum(gi[y].map(t=>t.pl))-sum(gi[x].map(t=>t.pl))).map(k=>row(k,gi[k])).join('');
+const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],gw=g(0,t=>new Date(t.date+'T00:00').getDay()),wd=[1,2,3,4,5,6,0].filter(d=>gw[d]).map(d=>row(WD[d],gw[d])).join(''),gs=g(0,t=>t.side),sd=Object.keys(gs).map(k=>row(k,gs[k])).join('');
+const H=['','Trades','Wins','Win %','Net pts'];
+$('#analysis').innerHTML=`<div class="p"><h2>Performance snapshot</h2>`+cards([['Total trades',s.n],['Win rate',P(s.wr)],['Net points',f(s.net),c(s.net)],['Profit factor',pf(s.pf)],['Wins',s.w,'pos'],['Losses',s.l,'neg'],['Break-even',s.be],['Expectancy',f(s.n?s.net/s.n:0),c(s.net)],['Avg win',f(aw),'pos'],['Avg loss',f(al),'neg'],['Largest win',f(W.length?Math.max(...W.map(t=>t.pl)):0),'pos'],['Largest loss',f(L.length?Math.min(...L.map(t=>t.pl)):0),'neg'],['Avg reward : risk',al?'1 : '+(aw/-al).toFixed(2):'–'],['Win streak',ws],['Loss streak',ls]])+`</div>
+<div class="g2"><div class="p ch"><h2>Equity curve (points)</h2>${line(eq)}</div><div class="p ch"><h2>Outcome mix</h2>${donut([s.w,s.l,s.be],['#5bcb9c','#e07a7f','#93a4bf'],P(s.wr))}</div></div>
+<div class="g2"><div class="p"><h2>By instrument</h2>${tb(['Instrument',...H.slice(1)],inst||'<tr><td colspan="5" class="em">No data</td></tr>')}</div><div class="p"><h2>By weekday</h2>${tb(['Day',...H.slice(1)],wd||'<tr><td colspan="5" class="em">No data</td></tr>')}<br><h2>By direction</h2>${tb(['Side',...H.slice(1)],sd||'<tr><td colspan="5" class="em">No data</td></tr>')}</div></div>`}
+/* statistics */
+const HD=['Period','From','To','Trades','Wins','Losses','BE','Win %','Net pts','Best','Worst','Profit factor'];
+const srow=(l,a,b,x,t)=>`<tr class="${t?'tot':''}"><td><b>${l}</b></td><td>${fd(a)}</td><td>${fd(b)}</td><td>${x.n}</td><td>${x.w}</td><td>${x.l}</td><td>${x.be}</td><td>${P(x.wr)}</td><td class="${c(x.net)}">${f(x.net)}</td><td class="${c(x.best)}">${f(x.best)}</td><td class="${c(x.worst)}">${f(x.worst)}</td><td>${pf(x.pf)}</td></tr>`;
+function rS(){const y=+$('#sy').value,m=+$('#sm').value,eom=new Date(y,m,0).getDate(),wd0=(new Date(y,m-1,1).getDay()+6)%7;let wk='';
+for(let k=0,s=1-wd0;s<=eom;k++,s+=7){const a=D(y,m,Math.max(1,s)),b=D(y,m,Math.min(eom,s+6));wk+=srow('Week '+(k+1),a,b,st(a,b))}
+wk+=srow('MONTH TOTAL',D(y,m,1),D(y,m,eom),st(D(y,m,1),D(y,m,eom)),1);
+let mo='',mid='';const nets=[],act=[];
+for(let i=1;i<=12;i++){const e=new Date(y,i,0).getDate(),x=st(D(y,i,1),D(y,i,e)),p=st(D(y,i,1),D(y,i,15)),q=st(D(y,i,16),D(y,i,e));nets.push(x.net);if(x.n)act.push(i-1);mo+=srow(MN[i-1],D(y,i,1),D(y,i,e),x);
+mid+=`<tr><td><b>${MN[i-1]}</b></td><td>${p.n}</td><td>${p.w}</td><td>${P(p.wr)}</td><td class="${c(p.net)}">${f(p.net)}</td><td>${q.n}</td><td>${q.w}</td><td>${P(q.wr)}</td><td class="${c(q.net)}">${f(q.net)}</td><td>${p.n+q.n?(p.net>q.net?'1st half':q.net>p.net?'2nd half':'Equal'):'–'}</td></tr>`}
+const Y=st(D(y,1,1),D(y,12,31)),bm=act.length?MN[act.reduce((a,b)=>nets[b]>nets[a]?b:a)]:'–',wm=act.length?MN[act.reduce((a,b)=>nets[b]<nets[a]?b:a)]:'–';
+const ys=[...new Set(T.map(t=>+t.date.slice(0,4)).concat(y))].sort(),yy=ys.map(v=>srow(v,D(v,1,1),D(v,12,31),st(D(v,1,1),D(v,12,31)),v==y)).join('');
+$('#so').innerHTML=`<div class="p"><h2>01 · Week statistics · ${MN[m-1]} ${y}</h2>${tb(HD,wk)}</div>
+<div class="p"><h2>02 · Month statistics · ${y}</h2>${tb(HD,mo)}<div class="ch" style="margin-top:14px">${bars(nets)}</div></div>
+<div class="p"><h2>03 · Mid-month statistics · ${y} (1st–15th vs 16th–month end)</h2>${tb(['Month','1st–15th trades','Wins','Win %','Net pts','16th–end trades','Wins','Win %','Net pts','Stronger half'],mid)}</div>
+<div class="p"><h2>04 · Yearly statistics · ${y}</h2>${cards([['Year net points',f(Y.net),c(Y.net)],['Win rate',P(Y.wr)],['Best month',bm],['Weakest month',wm],['Profit factor',pf(Y.pf)],['Trades',Y.n],['Profitable months',nets.filter(v=>v>0).length+' of '+act.length],['Avg pts / active month',f(act.length?Y.net/act.length:0)]])}<br>${tb(['Year',...HD.slice(1)],yy)}</div>`}
+/* nav, backup, boot */
+function render(){rJ();rA();rS()}
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x==b));['journal','analysis','stats'].forEach(v=>{const s=$('#'+v);s.hidden=v!=b.dataset.v;if(!s.hidden)s.style.display='grid'})});
+$('#sm').innerHTML=MN.map((n,i)=>`<option value="${i+1}">${n}`).join('');$('#sy').value=new Date().getFullYear();$('#sm').value=new Date().getMonth()+1;$('#sy').oninput=$('#sm').oninput=rS;
+$('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(T)],{type:'application/json'}));a.download='trading-journal-backup-'+today()+'.json';a.click()};
+$('#im').onclick=()=>$('#imf').click();
+$('#imf').onchange=async e=>{try{const a=JSON.parse(await e.target.files[0].text());for(const t of a)if(t.id&&t.date)await put(t);load()}catch{alert('That file is not a valid journal backup.')}e.target.value=''};
+navigator.storage?.persist?.();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+clr();load();
+</script></body></html>
